@@ -1,0 +1,210 @@
+import { Product, Transaction } from '../types/business';
+
+function todayAt(hours: number, minutes: number): string {
+  const d = new Date();
+  d.setHours(hours, minutes, 0, 0);
+  return d.toISOString();
+}
+
+function daysAgoAt(days: number, hours: number, minutes: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  d.setHours(hours, minutes, 0, 0);
+  return d.toISOString();
+}
+
+export function createInitialProducts(): Product[] {
+  const now = new Date().toISOString();
+  return [
+    {
+      id: 'prod-rice',
+      name: 'Basmati Rice',
+      hindiName: 'चावल',
+      aliases: ['rice', 'basmati', 'chawal', 'चावल'],
+      category: 'Grains & Staples',
+      quantity: 18,
+      unit: 'kg',
+      pricePerUnit: 75,
+      costPrice: 62,
+      lowStockThreshold: 10,
+      updatedAt: now,
+    },
+    {
+      id: 'prod-atta',
+      name: 'Wheat Flour (Atta)',
+      hindiName: 'आटा',
+      aliases: ['atta', 'flour', 'wheat', 'aata', 'आटा'],
+      category: 'Grains & Staples',
+      quantity: 8,
+      unit: 'kg',
+      pricePerUnit: 42,
+      costPrice: 35,
+      lowStockThreshold: 10,
+      updatedAt: now,
+    },
+    {
+      id: 'prod-dal',
+      name: 'Toor Dal',
+      hindiName: 'दाल',
+      aliases: ['dal', 'toor', 'arhar', 'lentils', 'दाल'],
+      category: 'Pulses',
+      quantity: 14,
+      unit: 'kg',
+      pricePerUnit: 145,
+      costPrice: 122,
+      lowStockThreshold: 6,
+      updatedAt: now,
+    },
+    {
+      id: 'prod-oil',
+      name: 'Mustard Oil',
+      hindiName: 'सरसों का तेल',
+      aliases: ['oil', 'mustard oil', 'tel', 'cooking oil', 'तेल'],
+      category: 'Oils & Ghee',
+      quantity: 4,
+      unit: 'L',
+      pricePerUnit: 165,
+      costPrice: 142,
+      lowStockThreshold: 5,
+      updatedAt: now,
+    },
+    {
+      id: 'prod-sugar',
+      name: 'Refined Sugar',
+      hindiName: 'चीनी',
+      aliases: ['sugar', 'cheeni', 'chini', 'shakkar', 'चीनी', 'शक्कर'],
+      category: 'Grains & Staples',
+      quantity: 22,
+      unit: 'kg',
+      pricePerUnit: 46,
+      costPrice: 39,
+      lowStockThreshold: 8,
+      updatedAt: now,
+    },
+    {
+      id: 'prod-tea',
+      name: 'Assam Tea Powder',
+      hindiName: 'चाय पत्ती',
+      aliases: ['tea', 'chai', 'tea powder', 'chay', 'चाय', 'चाय पत्ती'],
+      category: 'Beverages',
+      quantity: 3,
+      unit: 'kg',
+      pricePerUnit: 320,
+      costPrice: 265,
+      lowStockThreshold: 4,
+      updatedAt: now,
+    },
+    {
+      id: 'prod-milk',
+      name: 'Fresh Milk Packets',
+      hindiName: 'दूध',
+      aliases: ['milk', 'doodh', 'milk packet', 'दूध'],
+      category: 'Dairy',
+      quantity: 16,
+      unit: 'pcs',
+      pricePerUnit: 28,
+      costPrice: 24,
+      lowStockThreshold: 10,
+      updatedAt: now,
+    },
+    {
+      id: 'prod-biscuits',
+      name: 'Glucose Biscuits',
+      hindiName: 'बिस्कुट',
+      aliases: ['biscuit', 'biscuits', 'parle', 'cookies', 'बिस्कुट'],
+      category: 'Snacks',
+      quantity: 36,
+      unit: 'pcs',
+      pricePerUnit: 10,
+      costPrice: 8,
+      lowStockThreshold: 12,
+      updatedAt: now,
+    },
+  ];
+}
+
+export function createInitialTransactions(): Transaction[] {
+  return [
+    {
+      id: 'tx-1',
+      type: 'sale',
+      amount: 640,
+      category: 'Daily Counter Sale',
+      description: 'Morning grocery bundle (Rice, Dal & Milk)',
+      timestamp: todayAt(9, 15),
+      source: 'voice',
+    },
+    {
+      id: 'tx-2',
+      type: 'purchase',
+      amount: 450,
+      category: 'Stock Purchase',
+      description: 'Restocked 16 packets Fresh Milk',
+      productId: 'prod-milk',
+      itemName: 'Fresh Milk Packets',
+      quantity: 16,
+      unit: 'pcs',
+      timestamp: todayAt(7, 30),
+      source: 'manual',
+    },
+    {
+      id: 'tx-3',
+      type: 'sale',
+      amount: 830,
+      category: 'Daily Counter Sale',
+      description: 'Afternoon customer orders & snacks',
+      timestamp: todayAt(13, 20),
+      source: 'voice',
+    },
+    {
+      id: 'tx-4',
+      type: 'expense',
+      amount: 180,
+      category: 'Transport & Delivery',
+      description: 'Auto rickshaw fare for mandi stock pickup',
+      timestamp: todayAt(11, 5),
+      source: 'voice',
+    },
+    {
+      id: 'tx-5',
+      type: 'sale',
+      amount: 870,
+      category: 'Pulses',
+      description: 'Sold 6 kg Toor Dal',
+      productId: 'prod-dal',
+      itemName: 'Toor Dal',
+      quantity: 6,
+      unit: 'kg',
+      unitCost: 122,
+      timestamp: todayAt(17, 10),
+      source: 'manual',
+    },
+    {
+      id: 'tx-6',
+      type: 'sale',
+      amount: 2150,
+      category: 'Daily Counter Sale',
+      description: 'Full day counter sales',
+      timestamp: daysAgoAt(1, 19, 30),
+      source: 'manual',
+    },
+    {
+      id: 'tx-7',
+      type: 'purchase',
+      amount: 820,
+      category: 'Stock Purchase',
+      description: 'Wholesale pulses & oil restock',
+      timestamp: daysAgoAt(1, 11, 0),
+      source: 'manual',
+    },
+    {
+      id: 'tx-8',
+      type: 'expense',
+      amount: 350,
+      category: 'Electricity & Utilities',
+      description: 'Shop counter light & fridge meter payment',
+      timestamp: daysAgoAt(2, 16, 0),
+      source: 'manual',
+    },
+  ];
+}

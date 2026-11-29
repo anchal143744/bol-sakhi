@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="128" fill="#173F35" />
+  <rect
+    x="24"
+    y="24"
+    width="464"
+    height="464"
+    rx="108"
+    fill="none"
+    stroke="#B79A62"
+    stroke-opacity="0.7"
+    stroke-width="14"
+  />
+  <text
+    x="256"
+    y="344"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="288"
+    font-weight="700"
+    fill="#F7F5EF"
+  >&#8377;</text>
+</svg>

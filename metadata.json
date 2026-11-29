@@ -1,0 +1,8 @@
+{
+  "name": "Bol Sakhi",
+  "description": "Voice-first business assistant for small Indian shopkeepers and sellers to manage sales, expenses, inventory, and daily profit.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
